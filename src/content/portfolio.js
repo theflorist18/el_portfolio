@@ -18,8 +18,8 @@ export const profile = {
     linkedin: 'https://www.linkedin.com/in/netsakh-walewangko-08170325a',
     whatsapp: 'https://wa.me/6282290747795',
     github: 'https://github.com/theflorist18',
-    // Your existing security-research portfolio — cross-linked, kept separate
-    security: 'https://theflorist18.github.io/el_portafolio/',
+    // Old security-research portfolio (merged from el_portafolio), served at /security/
+    security: `${import.meta.env.BASE_URL}security/`,
   },
 }
 

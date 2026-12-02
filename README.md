@@ -4,7 +4,7 @@ A luxury-refined design portfolio. Deep near-black canvas, warm bone text, a sin
 champagne-gold accent, tracked micro-typography, and slow deliberate motion. Built so the
 site itself is the strongest sample of the work.
 
-**Live:** https://theflorist18.github.io/theflorist18portfolio/
+**Live:** https://theflorist18.github.io/el_portfolio/
 
 > Design direction: *Luxury-refined minimal — Fraunces display serif + General Sans body,
 > near-black canvas (#0A0A0B), warm bone text (#EDEAE3), single champagne-gold accent
@@ -29,12 +29,12 @@ site itself is the strongest sample of the work.
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173/theflorist18portfolio/
+npm run dev      # http://localhost:5173/el_portfolio/
 npm run build    # outputs to /dist
 npm run preview  # preview the production build
 ```
 
-> The dev server serves under the `/theflorist18portfolio/` base path (matching production),
+> The dev server serves under the `/el_portfolio/` base path (matching production),
 > so open the full URL above, not bare `localhost:5173`.
 
 ## Deploy
@@ -93,7 +93,7 @@ Slack/iMessage paths) render PNG more reliably than SVG — export `og-image.svg
 │  ├─ lib/                        # Lenis provider, motion variants
 │  ├─ components/                 # Nav, Hero, Marquee, Work, ProjectCard, About, Contact, Footer, Cursor, Magnetic, Reveal, Sparkle, Page
 │  └─ pages/                      # Home, CaseStudy, NotFound
-├─ vite.config.js                 # base: '/theflorist18portfolio/'
+├─ vite.config.js                 # base: '/el_portfolio/'
 └─ tailwind.config.js
 ```
 

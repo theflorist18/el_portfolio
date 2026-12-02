@@ -7,7 +7,7 @@ import Home from './pages/Home.jsx'
 import CaseStudy from './pages/CaseStudy.jsx'
 import NotFound from './pages/NotFound.jsx'
 
-// Derive the router basename from Vite's base ('/theflorist18portfolio/').
+// Derive the router basename from Vite's base ('/el_portfolio/').
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '')
 
 function AnimatedRoutes() {
