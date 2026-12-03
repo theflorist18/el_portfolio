@@ -4,26 +4,15 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['Fraunces', 'Georgia', 'Cambria', 'Times New Roman', 'serif'],
-        sans: ['General Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"IBM Plex Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
-        bg: 'var(--bg)',
-        elev: 'var(--bg-elev)',
-        ink: 'var(--text)',
-        dim: 'var(--text-dim)',
-        faint: 'var(--text-faint)',
-        gold: 'var(--gold)',
-        line: 'var(--line)',
-      },
-      letterSpacing: {
-        caps: '0.22em',
-      },
-      transitionTimingFunction: {
-        expo: 'cubic-bezier(0.22, 1, 0.36, 1)',
-      },
-      maxWidth: {
-        site: '1320px',
+        ink: '#16181d',
+        muted: '#5b616b',
+        line: '#e4e6ea',
+        surface: '#f6f7f8',
+        accent: { DEFAULT: '#0f766e', dark: '#115e59' },
       },
     },
   },

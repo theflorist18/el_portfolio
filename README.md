@@ -1,109 +1,36 @@
-# Netsakh Walewangko — UI/UX Design Portfolio
+# Netsakh Walewangko: portfolio
 
-A luxury-refined design portfolio. Deep near-black canvas, warm bone text, a single
-champagne-gold accent, tracked micro-typography, and slow deliberate motion. Built so the
-site itself is the strongest sample of the work.
+Cyber security analyst intern at PT Realta Chakradarma and Computer Science (Cyber Security)
+student at BINUS University. The site covers work experience, education, security projects,
+CTF writeups, Figma designs, certifications and skills on one page.
 
 **Live:** https://theflorist18.github.io/el_portfolio/
 
-> Design direction: *Luxury-refined minimal — Fraunces display serif + General Sans body,
-> near-black canvas (#0A0A0B), warm bone text (#EDEAE3), single champagne-gold accent
-> (#C8A96A), tracked micro-caps, slow deliberate motion, generous negative space.*
+## Edit the content
 
----
+All copy is in [`src/content/portfolio.js`](src/content/portfolio.js): profile and contact
+links, experience, education, projects, writeups, certifications and skills. Project images
+live in `public/work/` and are referenced from that file by path.
 
-## Stack
-
-| Concern | Tool |
-| --- | --- |
-| Build | [Vite](https://vitejs.dev) |
-| UI | React 18 + React Router (BrowserRouter) |
-| Motion | [Motion](https://motion.dev) (framer-motion) — reveals, page transitions, magnetic + cursor |
-| Smooth scroll | [Lenis](https://lenis.darkroom.engineering/) |
-| Styling | Tailwind CSS + a custom CSS design-token layer (`src/index.css`) |
-| Icons | lucide-react |
-| Fonts | Fraunces (Google Fonts) + General Sans (Fontshare) |
-| Deploy | GitHub Actions → GitHub Pages |
+To add a project, copy an existing entry in `projectGroups`. Images need a `size` of
+`[width, height]` so the page doesn't jump while they load.
 
 ## Develop
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173/el_portfolio/
-npm run build    # outputs to /dist
-npm run preview  # preview the production build
+npm run build    # outputs to dist/
 ```
 
-> The dev server serves under the `/el_portfolio/` base path (matching production),
-> so open the full URL above, not bare `localhost:5173`.
+On this machine npm needs `NODE_OPTIONS=--use-system-ca` because of the network's TLS proxy.
 
 ## Deploy
 
-Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds and publishes to
-GitHub Pages. **One-time setup:** on GitHub → **Settings → Pages → Build and deployment →
-Source: GitHub Actions.**
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes
+`dist/` to GitHub Pages. `public/404.html` is the not-found page and `public/og-image.png` is
+the link preview image.
 
-Deep links and refresh on sub-pages (e.g. `/work/aperture`) work via the standard SPA
-redirect trick: `public/404.html` bounces unknown paths to `index.html`, which restores the
-URL before React Router takes over.
+## Stack
 
-### Moving to the root site / a custom domain
-- **Root site** (`theflorist18.github.io`): set `base: '/'` in `vite.config.js`, update the
-  absolute OG/canonical URLs in `index.html`, and `pathSegmentsToKeep = 0` in `public/404.html`.
-- **Custom domain**: add it under Settings → Pages, add a `CNAME` file, set DNS at your registrar.
-
-## Editing content
-
-All copy lives in **`src/content/portfolio.js`** — one file:
-
-- `profile` — your name, role, email, location, and social links.
-  **Replace the `linkedin` URL** and tweak `location`. (Search for `TODO`.)
-- `hero`, `about`, `skills`, `contact`, `seo`, `marquee` — the connective copy.
-- `studies` — the case studies. **Aperture, Cadence, and Meridian are realistic demo
-  pieces** that show the case-study structure (problem → research → process → solution →
-  impact → reflection). Replace them with your real work as it lands. 2–3 deep case
-  studies beat many shallow ones.
-
-### Adding real images
-The case-study cover and the About portrait are tasteful gradient/monogram placeholders.
-To use real media:
-- **Portrait:** in `src/components/About.jsx`, swap the placeholder block for
-  `<img src="/your-portrait.jpg" alt="Netsakh Walewangko" className="w-full rounded-2xl" />`
-  (drop the file in `public/`).
-- **Case-study covers/screens:** add a hero image / embedded Figma prototype / muted
-  autoplay screen-recording in `src/pages/CaseStudy.jsx`.
-
-### Social preview image
-`public/og-image.svg` is the source for the link preview. Some platforms (LinkedIn, some
-Slack/iMessage paths) render PNG more reliably than SVG — export `og-image.svg` to a
-1200×630 **`public/og-image.png`** (the `index.html` meta already points at the `.png`).
-
-## Project structure
-
-```
-├─ .github/workflows/deploy.yml   # GitHub Pages CI
-├─ public/
-│  ├─ 404.html                    # SPA deep-link redirect
-│  ├─ favicon.svg
-│  └─ og-image.svg                # social preview (export a .png alongside it)
-├─ src/
-│  ├─ main.jsx · App.jsx          # router + page transitions + Lenis + cursor
-│  ├─ index.css                   # design tokens, atmosphere, type, reduced-motion
-│  ├─ content/portfolio.js        # ALL copy + case studies
-│  ├─ lib/                        # Lenis provider, motion variants
-│  ├─ components/                 # Nav, Hero, Marquee, Work, ProjectCard, About, Contact, Footer, Cursor, Magnetic, Reveal, Sparkle, Page
-│  └─ pages/                      # Home, CaseStudy, NotFound
-├─ vite.config.js                 # base: '/el_portfolio/'
-└─ tailwind.config.js
-```
-
-## Accessibility & motion
-
-- All motion respects `prefers-reduced-motion` (via `MotionConfig reducedMotion="user"`,
-  a global CSS fallback, and guards in Lenis/cursor/marquee).
-- Semantic landmarks, one `<h1>` per view, visible gold focus rings, keyboard-reachable nav.
-- Dark theme with bone-on-near-black body text meeting WCAG AA contrast.
-
----
-
-Designed & built by Netsakh Walewangko. Type set in Fraunces & General Sans.
+Vite, React and Tailwind CSS. Fonts are IBM Plex Sans and IBM Plex Mono from Google Fonts.

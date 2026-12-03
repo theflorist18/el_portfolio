@@ -3,19 +3,15 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Netsakh Walewangko — Product & UI/UX Designer. A luxury-refined design portfolio.",
+  "description": "Portfolio of Netsakh Walewangko: cyber security, networking and UI/UX design.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
-    "lenis": "^1.1.13",
-    "lucide-react": "^0.460.0",
-    "motion": "^11.11.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-router-dom": "^6.26.0"
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.0",
